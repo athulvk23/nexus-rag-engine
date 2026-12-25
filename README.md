@@ -1,6 +1,36 @@
 # NEXUS-RAG: Autonomous Multi-Agent RAG Engine (Applied AI)
 
-An enterprise-grade, autonomous multi-agent Retrieval-Augmented Generation (RAG) engine built for production Applied AI workloads. NEXUS-RAG features dynamic Directed Acyclic Graph (DAG) state machine orchestration, hybrid search (Dense cosine + Okapi BM25 + Reciprocal Rank Fusion), Knowledge Graph entity extraction, Self-RAG reflection tokens, Corrective RAG (CRAG) fallback loops, and RAG Triad hallucination auditing.
+A multi-agent Retrieval-Augmented Generation (RAG) engine that answers questions from your own documents, cites its sources and checks its own answer. NEXUS-RAG features dynamic Directed Acyclic Graph (DAG) state machine orchestration, hybrid search (Dense cosine + Okapi BM25 + Reciprocal Rank Fusion), Knowledge Graph entity extraction, Self-RAG reflection tokens, Corrective RAG (CRAG) fallback loops, and RAG Triad hallucination auditing.
+
+---
+
+## What it is for
+
+Language models can sound sure while being wrong. NEXUS-RAG answers only from the documents you give it, shows which passage supports each claim, and scores how well the answer is grounded. It is a learning and demonstration project for how modern RAG systems work, and it runs offline with no API key.
+
+## Screenshots
+
+**Asking a question and watching each agent work**
+
+![Asking a question and watching each agent work](docs/screenshots/nexus-rag-1-query.png)
+
+**Cited answer with its grounding check**
+
+![Cited answer with its grounding check](docs/screenshots/nexus-rag-2-answer-check.png)
+
+**Knowledge graph**
+
+![Knowledge graph](docs/screenshots/nexus-rag-3-graph-rag.png)
+
+**Document manager**
+
+![Document manager](docs/screenshots/nexus-rag-4-knowledge-base.png)
+
+**Engine settings**
+
+![Engine settings](docs/screenshots/nexus-rag-5-engine-config.png)
+
+All names and figures in the screenshots are made up.
 
 ---
 
@@ -88,7 +118,14 @@ An enterprise-grade, autonomous multi-agent Retrieval-Augmented Generation (RAG)
 
 ## Quick Start
 
-### 1. Launch the Engine
+### 1. Install
+You need Python 3.11+ and Node.js 20+.
+```bash
+pip install -r requirements.txt
+cd frontend && npm install && npm run build && cd ..
+```
+
+### 2. Launch the Engine
 Open a terminal in `nexus-rag-engine` and run:
 ```bash
 run_engine.bat
@@ -99,16 +136,30 @@ python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 Open your browser at **`http://localhost:8000`**.
 
-### 2. Development Mode
+### 3. Development Mode
 To run with live hot reloading:
 - Backend: `python -m uvicorn backend.main:app --reload --port 8000`
 - Frontend: `cd frontend && npm run dev` (runs on `http://localhost:5173`)
 
-### 3. Tests
+### 4. Tests
 ```bash
 pip install -r requirements-dev.txt
 python -m pytest
 ```
+
+## How to use it
+
+1. Type a question, or pick one of the scenarios, and press **Execute RAG**.
+2. Watch the agents run, then read the answer. Each `[Source n]` links to its passage.
+3. Check the audit panel for faithfulness, precision, relevance and hallucination risk.
+4. Open **Knowledge Base** to add your own PDF, Markdown, TXT, CSV or JSON files.
+5. Open **Engine Config** to change search settings or choose Gemini, OpenAI or Ollama.
+
+## AI used
+
+**Inside the app:** the built-in local engine by default; Google Gemini, OpenAI or a local Ollama model if you choose one.
+
+**To build it:** [Claude Code](https://claude.com/claude-code) with Claude Opus 5.6 was used to review and fix the engine and interface, close security gaps, write the tests and prepare this documentation.
 
 ## Notes
 - The built-in local engine is extractive: it ranks, quotes and cites passages. Choose Gemini, OpenAI or Ollama in Settings for generated prose.

@@ -5,7 +5,7 @@ SAMPLE_DOCUMENTS: List[Dict[str, Any]] = [
         "id": "doc_agent_arch",
         "title": "Autonomous Agent Architectures: State Graphs, Memory Banks, and Tool Reflection",
         "category": "Agentic Systems",
-        "content": """
+        "content": r"""
 # Autonomous Agent Architectures: State Graphs, Memory Banks, and Tool Reflection
 
 Modern Applied AI systems have transitioned from monolithic single-prompt LLM wrappers to autonomous multi-agent state machines. In an agentic framework, individual agents specialize in specific functional roles: routing, planning, retrieval, grading, verification, and synthesis.
@@ -29,7 +29,7 @@ Agent autonomy requires self-reflective evaluation loops (often formalized in fr
         "id": "doc_self_rag_crag",
         "title": "Next-Generation RAG: Self-RAG, Corrective RAG (CRAG), and Adaptive Routing",
         "category": "RAG Architectures",
-        "content": """
+        "content": r"""
 # Next-Generation RAG: Self-RAG, Corrective RAG (CRAG), and Adaptive Routing
 
 Standard naive RAG suffers from severe failure modes: retrieval of irrelevant distractors, inability to detect retrieval failures, and generation of hallucinations when the retrieved context lacks sufficient evidence. Next-generation Applied AI RAG architectures solve these challenges through Self-RAG and Corrective RAG (CRAG).
@@ -37,14 +37,14 @@ Standard naive RAG suffers from severe failure modes: retrieval of irrelevant di
 ## 1. Self-RAG: Reflection Tokens and Dynamic Retrieval
 Self-RAG (Self-Reflective Retrieval-Augmented Generation) introduces self-reflection tokens that allow models to arbitrate when to retrieve, whether retrieved chunks are relevant, and whether the final response is faithful to the context:
 - `[Retrieve]`: Predicts whether external grounding is needed or if internal parametric memory suffices.
-- `[IsRel]`: Evaluates if retrieved passage $D$ provides relevant evidence for question $Q$.
+- `[IsRel]`: Evaluates if retrieved passage D provides relevant evidence for question Q.
 - `[IsSup]`: Checks if the generated candidate assertion is strictly supported by the retrieved passage.
 - `[IsUse]`: Rates the utility and overall informativeness of the generated response.
 
 ## 2. Corrective RAG (CRAG): Retrieval Evaluation & Fallbacks
 Corrective RAG employs an autonomous retrieval evaluator that computes a confidence score for retrieved documents. Based on this score, CRAG triggers one of three deterministic actions:
-1. Correct: If the retrieved documents exceed the high-confidence threshold ($\ge 0.70$), the documents are stripped of noise via knowledge refinement and passed to the generator.
-2. Incorrect: If all documents fall below the threshold ($< 0.35$), the entire retrieval set is discarded, and an autonomous web search or fallback knowledge tool is triggered.
+1. Correct: If the retrieved documents exceed the high-confidence threshold (≥ 0.70), the documents are stripped of noise via knowledge refinement and passed to the generator.
+2. Incorrect: If all documents fall below the threshold (< 0.35), the entire retrieval set is discarded, and an autonomous web search or fallback knowledge tool is triggered.
 3. Ambiguous: If confidence lies in an intermediate range, CRAG combines filtered internal documents with supplementary reformulated queries.
 
 ## 3. Query Reformulation & HyDE
@@ -55,30 +55,30 @@ When retrieval confidence is low, the Query Reformulator Agent applies Hypotheti
         "id": "doc_hybrid_search",
         "title": "Hybrid Search Engineering: Vector HNSW, BM25 Tokenization, and Reciprocal Rank Fusion",
         "category": "Search Engineering",
-        "content": """
+        "content": r"""
 # Hybrid Search Engineering: Vector HNSW, BM25 Tokenization, and Reciprocal Rank Fusion
 
 Production RAG systems in enterprise Applied AI cannot rely solely on dense vector search or lexical keyword search. Dense semantic vectors excel at conceptual paraphrasing and cross-lingual meaning, but fail notoriously on exact keyword matching, SKU IDs, part numbers, and novel technical terms. BM25 excels at exact keyword matching, but fails on semantic synonymy. Hybrid search bridges this gap.
 
 ## 1. Dense Vector Embeddings and HNSW Indexing
-Dense vector retrieval maps textual passages into $d$-dimensional continuous vector space. The standard indexing algorithm for low-latency similarity search is Hierarchical Navigable Small World (HNSW). HNSW builds multi-layer graphs where upper layers have long-range skip connections (logarithmic complexity) and lower layers provide fine-grained nearest neighbor clustering, yielding sub-10ms query latencies at millions of vectors.
+Dense vector retrieval maps textual passages into d-dimensional continuous vector space. The standard indexing algorithm for low-latency similarity search is Hierarchical Navigable Small World (HNSW). HNSW builds multi-layer graphs where upper layers have long-range skip connections (logarithmic complexity) and lower layers provide fine-grained nearest neighbor clustering, yielding sub-10ms query latencies at millions of vectors.
 
 ## 2. Sparse Lexical Search: Okapi BM25
-Okapi BM25 is a non-linear term frequency ranking function. Given a query $Q$ with terms $q_1, \dots, q_n$, the score for document $D$ is:
-$$\text{Score}(D, Q) = \sum_{i=1}^n \text{IDF}(q_i) \cdot \frac{f(q_i, D) \cdot (k_1 + 1)}{f(q_i, D) + k_1 \cdot (1 - b + b \cdot \frac{|D|}{\text{avgdl}})}$$
-The parameter $k_1$ controls term frequency saturation (typically $1.2 - 2.0$), preventing repetitive words from dominating, while $b$ controls document length normalization (typically $0.75$).
+Okapi BM25 is a non-linear term frequency ranking function. Given a query Q with terms q_1, ..., q_n, the score for document D is:
+Score(D, Q) = sum over query terms q of IDF(q) × f(q, D) × (k1 + 1) / (f(q, D) + k1 × (1 - b + b × |D| / avgdl))
+The parameter k_1 controls term frequency saturation (typically 1.2 - 2.0), preventing repetitive words from dominating, while b controls document length normalization (typically 0.75).
 
 ## 3. Reciprocal Rank Fusion (RRF)
 To combine dense vector distance rankings and sparse BM25 scores without requiring calibration of vastly different numerical scales, Applied AI systems employ Reciprocal Rank Fusion (RRF):
-$$RRF(d) = \sum_{m \in M} \frac{w_m}{k + \text{rank}_m(d)}$$
-where $k \approx 60$ is a smoothing constant that dampens high-ranking outliers, and $w_m$ represents modality weights. RRF produces a monotonic, scale-invariant consensus ranking superior to raw score addition.
+RRF(d) = sum over rankings m of w_m / (k + rank_m(d))
+where k ≈ 60 is a smoothing constant that dampens high-ranking outliers, and w_m represents modality weights. RRF produces a monotonic, scale-invariant consensus ranking superior to raw score addition.
 """
     },
     {
         "id": "doc_graph_rag",
         "title": "Graph RAG and Relational Context: Entity-Relation Subgraph Extraction for LLMs",
         "category": "Knowledge Graphs",
-        "content": """
+        "content": r"""
 # Graph RAG and Relational Context: Entity-Relation Subgraph Extraction for LLMs
 
 While vector databases retrieve isolated text chunks, they struggle with global multi-hop queries such as "What are the common design principles across all RAG optimization techniques discussed?" Graph RAG integrates structured Knowledge Graphs with unstructured vector stores.
@@ -90,7 +90,7 @@ Graph RAG processes text by extracting named entities (Nodes) and semantic relat
 For example: `(Self-RAG, evaluates, Generation Faithfulness)` and `(HNSW, provides, Sub-linear Nearest Neighbor Search)`.
 
 ## 2. Subgraph Extraction and Community Summarization
-During retrieval, the query entity router identifies key entities in the user prompt and extracts a $k$-hop subgraph from the Knowledge Graph. By traversing relational edges, the agent retrieves not just isolated text chunks, but the entire relational context web. Community clustering algorithms (e.g., Leiden algorithm) group tightly connected entity clusters to generate hierarchical high-level summaries.
+During retrieval, the query entity router identifies key entities in the user prompt and extracts a k-hop subgraph from the Knowledge Graph. By traversing relational edges, the agent retrieves not just isolated text chunks, but the entire relational context web. Community clustering algorithms (e.g., Leiden algorithm) group tightly connected entity clusters to generate hierarchical high-level summaries.
 
 ## 3. Vector-Graph Dual Retrieval
 The Hybrid Graph-Vector Retriever queries the vector index for semantic proximity while simultaneously traversing the knowledge graph for relational integrity. This dual retrieval architecture guarantees both local factual specificity and global architectural context.
@@ -100,7 +100,7 @@ The Hybrid Graph-Vector Retriever queries the vector index for semantic proximit
         "id": "doc_eval_rag_triad",
         "title": "Agentic Evaluation: RAG Triad, Faithfulness Auditing, and Hallucination Mitigation",
         "category": "Evaluation & Safety",
-        "content": """
+        "content": r"""
 # Agentic Evaluation: RAG Triad, Faithfulness Auditing, and Hallucination Mitigation
 
 Deploying Applied AI systems in production demands automated, non-negotiable evaluation frameworks. The industry benchmark for evaluating RAG architectures is the RAG Triad, popularized by TruLens and Ragas.
@@ -117,14 +117,14 @@ An Auditor Agent acts as an impartial judge prior to returning the final output 
 - Contradicted: The claim conflicts with retrieved evidence.
 - Ungrounded (Hallucination): The claim introduces facts not present in the retrieved context.
 
-If the Faithfulness score drops below the acceptance threshold (typically $0.85$), the Auditor rejects the draft and instructs the Synthesis Agent to re-generate with strict citation constraints.
+If the Faithfulness score drops below the acceptance threshold (typically 0.85), the Auditor rejects the draft and instructs the Synthesis Agent to re-generate with strict citation constraints.
 """
     },
     {
         "id": "doc_prod_latency",
         "title": "Enterprise Applied AI Deployment: Latency Optimization, Chunking Strategies, and Streaming Telemetry",
         "category": "Production Engineering",
-        "content": """
+        "content": r"""
 # Enterprise Applied AI Deployment: Latency Optimization, Chunking Strategies, and Streaming Telemetry
 
 Running multi-agent RAG pipelines introduces compounding latency if agents run sequentially in naive blocking loops. Enterprise Applied AI engineering requires parallel speculative execution, smart chunking, and streaming telemetry.
